@@ -1,12 +1,15 @@
 #pragma once
+#include <chrono>
 #include <cublas_v2.h>
 #include <cuda_runtime.h>
 #include <fstream>
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/time.h>
 #include <time.h>
-#include <unistd.h>
+
+#ifdef _WIN32
+using uint = unsigned int;
+#endif
 
 void cudaCheck(cudaError_t error, const char *file,
                int line); // CUDA error check

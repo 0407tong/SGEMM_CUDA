@@ -7,7 +7,7 @@ For an explanation of each kernel, see [siboehm.com/CUDA-MMM](https://siboehm.co
 
 Running the kernels on a NVIDIA A6000 (Ampere):
 
-![](benchmark_results.png)
+![](docs/benchmark_results.png)
 
 GFLOPs at matrix size 4096x4096:
 <!-- benchmark_results -->
@@ -29,7 +29,7 @@ GFLOPs at matrix size 4096x4096:
 
 ## Setup
 
-1. Install dependencies: CUDA toolkit 12, Python (+ Seaborn), CMake, Ninja. See [environment.yml](environment.yml).
+1. Install dependencies: CUDA toolkit 12, Python (+ Seaborn), CMake, Ninja. See [environment.yml](scripts/environment.yml).
 1. Configure NVCC compilation parameters. Look up your GPUs compute
    capability [here](https://developer.nvidia.com/cuda-gpus). Then configure the `CMakeLists.txt` and change:
     ```cmake

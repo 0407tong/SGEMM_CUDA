@@ -6,9 +6,9 @@
 #include <iomanip>
 
 float get_sec() {
-  struct timeval time;
-  gettimeofday(&time, NULL);
-  return (1e6 * time.tv_sec + time.tv_usec);
+  auto now = std::chrono::high_resolution_clock::now().time_since_epoch();
+  auto us = std::chrono::duration_cast<std::chrono::microseconds>(now).count();
+  return static_cast<float>(us);
 }
 
 float cpu_elapsed_time(float &beg, float &end) { return 1.0e-6 * (end - beg); }
@@ -52,11 +52,9 @@ void CudaDeviceInfo() {
 };
 
 void randomize_matrix(float *mat, int N) {
-  // NOTICE: Use gettimeofday instead of srand((unsigned)time(NULL)); the time
-  // precision is too low and the same random number is generated.
-  struct timeval time {};
-  gettimeofday(&time, nullptr);
-  srand(time.tv_usec);
+  auto now = std::chrono::high_resolution_clock::now().time_since_epoch();
+  auto us = std::chrono::duration_cast<std::chrono::microseconds>(now).count();
+  srand(static_cast<unsigned int>(us));
   for (int i = 0; i < N; i++) {
     float tmp = (float)(rand() % 5) + 0.01 * (rand() % 5);
     tmp = (rand() % 2 == 0) ? tmp : tmp * (-1.);

@@ -2,6 +2,10 @@
 #include <iostream>
 #include <vector>
 
+#ifdef _WIN32
+using uint = unsigned int;
+#endif
+
 __global__ void kernel(uint *A, uint *B, int row) {
   auto x = threadIdx.x / 4;
   auto y = threadIdx.x % 4;

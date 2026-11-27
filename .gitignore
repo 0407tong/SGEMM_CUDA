@@ -14,3 +14,16 @@ simplest
 
 # benchmark results
 benchmark_results/
+
+# 本地构建日志、可执行文件与个人 CMake 覆盖配置
+    *.log
+    *.exe
+    CMakeUserPresets.json
+
+    # 后续用 Nsight Systems / Compute 抓的 profiling 报告（体积很大，不要进 Git）
+    *.nsys-rep
+    *.ncu-rep
+    *.sqlite
+
+    # 本地学习文档
+    sgemm-guide.html

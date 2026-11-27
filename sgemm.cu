@@ -55,7 +55,7 @@ int main(int argc, char **argv) {
   // cuBLAS FLOPs ceiling is reached at 8192
   std::vector<int> SIZE = {128, 256, 512, 1024, 2048, 4096};
 
-  long m, n, k, max_size;
+  long long m, n, k, max_size;
   max_size = SIZE[SIZE.size() - 1];
   std::cout << "Max size: " << max_size << std::endl;
 
@@ -140,12 +140,14 @@ int main(int argc, char **argv) {
     cudaEventElapsedTime(&elapsed_time, beg, end);
     elapsed_time /= 1000.; // Convert to seconds
 
-    long flops = 2 * m * n * k;
+    long long flops = 2LL * m * n * k;
     printf(
         "Average elapsed time: (%7.6f) s, performance: (%7.1f) GFLOPS. size: "
-        "(%ld).\n",
+        "(%lld).\n",
         elapsed_time / repeat_times,
-        (repeat_times * flops * 1e-9) / elapsed_time, m);
+        (static_cast<double>(repeat_times) * static_cast<double>(flops) * 1e-9) /
+            elapsed_time,
+        m);
     fflush(stdout);
     // make dC and dC_ref equal again (we modified dC while calling our kernel
     // for benchmarking)
